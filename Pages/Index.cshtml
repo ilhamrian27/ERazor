@@ -1,0 +1,21 @@
+﻿@page
+@model EcommerceRazor.Pages.IndexModel
+
+<h2>Daftar Produk</h2>
+
+<div class="row">
+    @foreach (var p in Model.Products)
+    {
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <img src="@p.ImageUrl" class="card-img-top" alt="@p.Name" />
+                <div class="card-body">
+                    <h5 class="card-title">@p.Name</h5>
+                    <p class="card-text">@p.Description</p>
+                    <p><strong>Rp @p.Price</strong></p>
+                    <a asp-page="/Cart" asp-page-handler="Add" asp-route-id="@p.Id" class="btn btn-primary">Beli</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
